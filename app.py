@@ -4,6 +4,7 @@ from io import BytesIO
 import os
 from pathlib import Path
 import secrets
+from dotenv import load_dotenv 
 
 from flask import (
     Flask,
@@ -19,7 +20,7 @@ from flask import (
 from PIL import Image, ImageOps, UnidentifiedImageError
 from werkzeug.utils import safe_join
 
-
+load_dotenv()
 BASE_DIR = Path(__file__).resolve().parent
 UPLOAD_DIR = BASE_DIR / "static" / "uploads"
 TEAM_UPLOAD_DIR = UPLOAD_DIR / "equipo"
@@ -40,20 +41,21 @@ reclamos = []
 presentacion_equipo = {
     "titulo": "¿Quiénes somos?",
     "texto": (
-        "Somos vecinos y estudiantes comprometidos con Las Heras que creen que "
-        "una plaza cuidada fortalece la convivencia. Queremos escuchar a la "
-        "comunidad y hacer visibles los problemas de nuestros espacios públicos."
+        "Somos el equipo de desarrollo 201 de Mendoza Futura, somos "
+        "estudiantes comprometidos con Las Heras que creen que una plaza cuidada "
+        "fortalece la convivencia. Queremos escuchar a la comunidad y hacer visibles los"
+        "problemas de nuestros espacios públicos."
     ),
     "objetivo": (
-        "Nuestro objetivo es facilitar reclamos claros sobre seguridad, limpieza "
-        "e infraestructura, para que cada barrio pueda participar y construir "
-        "soluciones junto al municipio."
+        "Nuestro objetivo es facilitar reclamos claros y rápidos sobre seguridad, limpieza "
+        "e infraestructura, para que cada barrio pueda participar y construir soluciones "
+        "junto al municipio."
     ),
     "participacion": (
         "Cada reporte suma. Participá, contanos qué necesita tu plaza y ayudanos "
         "a cuidar el espacio común de todos."
     ),
-    "fotografia": None,
+    "fotografia": None
 }
 
 
@@ -183,6 +185,34 @@ def reclamos_view():
         "Otros",
     ]
 
+    lugares = [
+        {
+            "Nombre": "Plaza Marcos Burgos",
+            "Direccion": "San Juan Domingo Peron 559, Las Heras, Mendoza"
+        },
+        {
+            "Nombre": "Plaza Las Heras",
+            "Direccion": "San Juan Domingo Peron 999, Las Heras, Mendoza"
+        },
+        {
+            "Nombre": "Parque de la niñez",
+            "Direccion": "lateral acceso norte, Las Heras, Mendoza"
+        },
+        {
+            "Nombre": "Parque de la familia",
+            "Direccion": "Boulogne Sur Mer, Almte. Brown, Las Heras, Mendoza"
+        },
+        {
+            "Nombre": "Parque Historico",
+            "Direccion": "Lisandro Moyano, Independencia, Las Heras, Mendoza"
+        },
+        {
+            "Nombre": "Plaza tamarindo",
+            "Direccion": "Castelli, Las Heras, Mendoza"
+        }
+        
+    ]
+
     if request.method == "POST":
         values = {
             "nombre": request.form.get("nombre", "").strip(),
@@ -238,6 +268,7 @@ def reclamos_view():
         categorias=categorias,
         errors=errors,
         values=values,
+        lugares=lugares,
     )
 
 

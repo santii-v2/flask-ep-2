@@ -20,17 +20,27 @@
                 {% if errors.get('nombre') %}<small class="error">{{ errors['nombre'] }}</small>{% endif %}
             </div>
 
-            <div class="field">
+             <div class="field">
                 <label for="plaza">Nombre de la plaza <span class="required">*</span></label>
-                <input class="{{ 'invalid' if errors.get('plaza') }}" id="plaza" name="plaza" type="text" maxlength="120" value="{{ values.get('plaza', '') }}" required>
+                <select class="{{ 'invalid' if errors.get('plaza') }}" id="plaza" name="plaza" required>
+                    <option value="" data-direccion="">Seleccione un Lugar</option>
+                    {% for lugare in lugares %}
+                    <option value="{{ lugare.Nombre }}" data-direccion="{{ lugare.Direccion }}" {% if
+                        values.get('plaza')==lugare.Nombre %}selected{% endif %}>
+                        {{ lugare.Nombre }}
+                    </option>
+                    {% endfor %}
+                </select>
                 {% if errors.get('plaza') %}<small class="error">{{ errors['plaza'] }}</small>{% endif %}
             </div>
 
             <div class="field">
                 <label for="ubicacion">Dirección o ubicación <span class="required">*</span></label>
-                <input class="{{ 'invalid' if errors.get('ubicacion') }}" id="ubicacion" name="ubicacion" type="text" maxlength="200" value="{{ values.get('ubicacion', '') }}" required>
+                <input class="{{ 'invalid' if errors.get('ubicacion') }}" id="ubicacion" name="ubicacion" type="text"
+                    maxlength="200" value="{{ values.get('ubicacion', '') }}" required>
                 {% if errors.get('ubicacion') %}<small class="error">{{ errors['ubicacion'] }}</small>{% endif %}
             </div>
+
 
             <div class="field">
                 <label for="categoria">Categoría <span class="required">*</span></label>
@@ -252,6 +262,19 @@ document.addEventListener("DOMContentLoaded", () => {
     window.loadedGreenSpaces = fallbackSpaces;
     renderSpaces(fallbackSpaces);
     loadOpenStreetMapSpaces();
+    const selectPlaza = document.getElementById('plaza');
+        const inputUbicacion = document.getElementById('ubicacion');
+
+        selectPlaza.addEventListener('change', function() {
+            // Obtiene la opción seleccionada actualmente
+            const opcionSeleccionada = this.options[this.selectedIndex];
+            
+            // Extrae el valor del atributo data-direccion
+            const direccion = opcionSeleccionada.getAttribute('data-direccion');
+            
+            // Asigna la dirección al input (o lo deja vacío si no hay)
+            inputUbicacion.value = direccion || '';
+        });
 });
 </script>
 {% endblock %}
